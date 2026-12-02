@@ -23,7 +23,7 @@ Imagine you have a library of books (your PDFs). You want to find the answer to 
 ### 2. Chunking (`src/chunk_text.py`)
 **"Creating Index Cards"**
 *   **Logic**: Splits the long text into chunks of 150 words.
-*   **Why 150**: `all-MiniLM-L6-v2` truncates its input at 256 word-pieces (about 180 English words); anything beyond that would never be embedded.
+*   **Why 150**: `all-MiniLM-L6-v2` truncates its input at 256 word-pieces. A 150-word chunk is 222 word-pieces at the median and 80% of chunks fit entirely; the old 500-word chunks lost most of their text.
 *   **Why**: It allows the AI to focus on specific details rather than getting lost in the entire document.
 
 ### 3. Embeddings (`src/embed_text.py`)

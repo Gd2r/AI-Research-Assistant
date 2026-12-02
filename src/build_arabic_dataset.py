@@ -33,8 +33,9 @@ from build_dataset import generate_questions, save_json, split_and_save
 
 ARABIC_DIR = os.path.join(DATA_DIR, "arabic")
 QGEN_MODEL = "doc2query/msmarco-arabic-mt5-base-v1"
-# paraphrase-multilingual-MiniLM-L12-v2 truncates at 128 word-pieces;
-# 80 Arabic words stay close to that limit.
+# paraphrase-multilingual-MiniLM-L12-v2 truncates at 128 word-pieces. Measured: an
+# 80-word Arabic chunk is 148 word-pieces at the median, so most chunks lose their
+# last ~15% for every model alike (a smaller chunk size is a possible improvement).
 CHUNK_SIZE = 80
 DOMAIN_TERMS = [
     "رؤية حاسوبية", "الرؤية الحاسوبية", "رؤية الحاسوب", "معالجة الصور", "معالجة الصورة",

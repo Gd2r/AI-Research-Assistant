@@ -121,15 +121,16 @@ def main():
     print("\n" + table)
 
     comparisons = {}
-    base_name, base = rows[0]
-    for name, m in rows[1:]:
-        comp = paired_bootstrap(base["ranks"], m["ranks"])
-        comparisons[f"{name} vs {base_name}"] = comp
-        print(f"\n{name} vs {base_name} (paired bootstrap, 95% CI):")
-        for metric in ["Recall@1", "Recall@5", "Recall@10", "MRR"]:
-            c = comp[metric]
-            print(f"  {metric:9} {c['delta']:+.3f}  [{c['ci95'][0]:+.3f}, {c['ci95'][1]:+.3f}]")
-        print(f"  gold chunk ranked higher on {comp['questions_improved']} questions, lower on {comp['questions_worse']}")
+    for i, (base_name, base) in enumerate(rows):
+        for name, m in rows[i + 1:]:
+            comp = paired_bootstrap(base["ranks"], m["ranks"])
+            comparisons[f"{name} vs {base_name}"] = comp
+            print(f"\n{name} vs {base_name} (paired bootstrap, 95% CI):")
+            for metric in ["Recall@1", "Recall@5", "Recall@10", "MRR"]:
+                c = comp[metric]
+                print(f"  {metric:9} {c['delta']:+.3f}  [{c['ci95'][0]:+.3f}, {c['ci95'][1]:+.3f}]")
+            print(f"  gold chunk ranked higher on {comp['questions_improved']} questions, "
+                  f"lower on {comp['questions_worse']}")
 
     os.makedirs(os.path.dirname(args.output), exist_ok=True)
     with open(args.output, "w") as f:
