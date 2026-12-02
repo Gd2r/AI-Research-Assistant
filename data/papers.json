@@ -1,0 +1,322 @@
+[
+  {
+    "id": "2403.00209v2",
+    "title": "ChartReformer: Natural Language-Driven Chart Image Editing",
+    "abs_url": "https://arxiv.org/abs/2403.00209v2",
+    "pdf_url": "https://arxiv.org/pdf/2403.00209v2",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00209v2.pdf"
+  },
+  {
+    "id": "2403.00231v3",
+    "title": "Multimodal ArXiv: A Dataset for Improving Scientific Comprehension of Large Vision-Language Models",
+    "abs_url": "https://arxiv.org/abs/2403.00231v3",
+    "pdf_url": "https://arxiv.org/pdf/2403.00231v3",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00231v3.pdf"
+  },
+  {
+    "id": "2403.00257v1",
+    "title": "Robust deep labeling of radiological emphysema subtypes using squeeze and excitation convolutional neural networks: The MESA Lung and SPIROMICS Studies",
+    "abs_url": "https://arxiv.org/abs/2403.00257v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.00257v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00257v1.pdf"
+  },
+  {
+    "id": "2403.00274v2",
+    "title": "CustomListener: Text-guided Responsive Interaction for User-friendly Listening Head Generation",
+    "abs_url": "https://arxiv.org/abs/2403.00274v2",
+    "pdf_url": "https://arxiv.org/pdf/2403.00274v2",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00274v2.pdf"
+  },
+  {
+    "id": "2403.00303v2",
+    "title": "ODM: A Text-Image Further Alignment Pre-training Approach for Scene Text Detection and Spotting",
+    "abs_url": "https://arxiv.org/abs/2403.00303v2",
+    "pdf_url": "https://arxiv.org/pdf/2403.00303v2",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00303v2.pdf"
+  },
+  {
+    "id": "2403.00353v1",
+    "title": "MS-Net: A Multi-Path Sparse Model for Motion Prediction in Multi-Scenes",
+    "abs_url": "https://arxiv.org/abs/2403.00353v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.00353v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00353v1.pdf"
+  },
+  {
+    "id": "2403.00376v3",
+    "title": "Spurious Feature Eraser: Stabilizing Test-Time Adaptation for Vision-Language Foundation Model",
+    "abs_url": "https://arxiv.org/abs/2403.00376v3",
+    "pdf_url": "https://arxiv.org/pdf/2403.00376v3",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00376v3.pdf"
+  },
+  {
+    "id": "2403.00396v1",
+    "title": "GLFNET: Global-Local (frequency) Filter Networks for efficient medical image segmentation",
+    "abs_url": "https://arxiv.org/abs/2403.00396v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.00396v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00396v1.pdf"
+  },
+  {
+    "id": "2403.00476v3",
+    "title": "TempCompass: Do Video LLMs Really Understand Videos?",
+    "abs_url": "https://arxiv.org/abs/2403.00476v3",
+    "pdf_url": "https://arxiv.org/pdf/2403.00476v3",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00476v3.pdf"
+  },
+  {
+    "id": "2403.00561v1",
+    "title": "Multi-Task Learning Using Uncertainty to Weigh Losses for Heterogeneous Face Attribute Estimation",
+    "abs_url": "https://arxiv.org/abs/2403.00561v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.00561v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00561v1.pdf"
+  },
+  {
+    "id": "2403.00566v1",
+    "title": "Lincoln's Annotated Spatio-Temporal Strawberry Dataset (LAST-Straw)",
+    "abs_url": "https://arxiv.org/abs/2403.00566v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.00566v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00566v1.pdf"
+  },
+  {
+    "id": "2403.00570v2",
+    "title": "Rethinking cluster-conditioned diffusion models for label-free image synthesis",
+    "abs_url": "https://arxiv.org/abs/2403.00570v2",
+    "pdf_url": "https://arxiv.org/pdf/2403.00570v2",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00570v2.pdf"
+  },
+  {
+    "id": "2403.00587v1",
+    "title": "Improving Explicit Spatial Relationships in Text-to-Image Generation through an Automatically Derived Dataset",
+    "abs_url": "https://arxiv.org/abs/2403.00587v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.00587v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00587v1.pdf"
+  },
+  {
+    "id": "2403.00628v4",
+    "title": "Region-Adaptive Transform with Segmentation Prior for Image Compression",
+    "abs_url": "https://arxiv.org/abs/2403.00628v4",
+    "pdf_url": "https://arxiv.org/pdf/2403.00628v4",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00628v4.pdf"
+  },
+  {
+    "id": "2403.00689v1",
+    "title": "Hydra: Computer Vision for Data Quality Monitoring",
+    "abs_url": "https://arxiv.org/abs/2403.00689v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.00689v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.00689v1.pdf"
+  },
+  {
+    "id": "2403.01076v1",
+    "title": "Extracting Usable Predictions from Quantized Networks through Uncertainty Quantification for OOD Detection",
+    "abs_url": "https://arxiv.org/abs/2403.01076v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01076v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01076v1.pdf"
+  },
+  {
+    "id": "2403.12080v1",
+    "title": "Evaluating Terrain-Dependent Performance for Martian Frost Detection in Visible Satellite Observations",
+    "abs_url": "https://arxiv.org/abs/2403.12080v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.12080v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.12080v1.pdf"
+  },
+  {
+    "id": "2403.01118v1",
+    "title": "Adversarial Testing for Visual Grounding via Image-Aware Property Reduction",
+    "abs_url": "https://arxiv.org/abs/2403.01118v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01118v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01118v1.pdf"
+  },
+  {
+    "id": "2403.01124v1",
+    "title": "Text-guided Explorable Image Super-resolution",
+    "abs_url": "https://arxiv.org/abs/2403.01124v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01124v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01124v1.pdf"
+  },
+  {
+    "id": "2403.01226v1",
+    "title": "DiffSal: Joint Audio and Video Learning for Diffusion Saliency Prediction",
+    "abs_url": "https://arxiv.org/abs/2403.01226v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01226v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01226v1.pdf"
+  },
+  {
+    "id": "2403.01370v1",
+    "title": "Depth Estimation Algorithm Based on Transformer-Encoder and Feature Fusion",
+    "abs_url": "https://arxiv.org/abs/2403.01370v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01370v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01370v1.pdf"
+  },
+  {
+    "id": "2403.01407v1",
+    "title": "Region-Transformer: Self-Attention Region Based Class-Agnostic Point Cloud Segmentation",
+    "abs_url": "https://arxiv.org/abs/2403.01407v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01407v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01407v1.pdf"
+  },
+  {
+    "id": "2403.01418v2",
+    "title": "A Simple-but-effective Baseline for Training-free Class-Agnostic Counting",
+    "abs_url": "https://arxiv.org/abs/2403.01418v2",
+    "pdf_url": "https://arxiv.org/pdf/2403.01418v2",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01418v2.pdf"
+  },
+  {
+    "id": "2403.01422v5",
+    "title": "DreamFrame: Enhancing Video Understanding via Automatically Generated QA and Style-Consistent Keyframes",
+    "abs_url": "https://arxiv.org/abs/2403.01422v5",
+    "pdf_url": "https://arxiv.org/pdf/2403.01422v5",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01422v5.pdf"
+  },
+  {
+    "id": "2403.01487v1",
+    "title": "InfiMM-HD: A Leap Forward in High-Resolution Multimodal Understanding",
+    "abs_url": "https://arxiv.org/abs/2403.01487v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01487v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01487v1.pdf"
+  },
+  {
+    "id": "2403.01517v2",
+    "title": "MatchU: Matching Unseen Objects for 6D Pose Estimation from RGB-D Images",
+    "abs_url": "https://arxiv.org/abs/2403.01517v2",
+    "pdf_url": "https://arxiv.org/pdf/2403.01517v2",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01517v2.pdf"
+  },
+  {
+    "id": "2403.01599v1",
+    "title": "SCHEMA: State CHangEs MAtter for Procedure Planning in Instructional Videos",
+    "abs_url": "https://arxiv.org/abs/2403.01599v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01599v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01599v1.pdf"
+  },
+  {
+    "id": "2403.01606v2",
+    "title": "A Unified Model Selection Technique for Spectral Clustering Based Motion Segmentation",
+    "abs_url": "https://arxiv.org/abs/2403.01606v2",
+    "pdf_url": "https://arxiv.org/pdf/2403.01606v2",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01606v2.pdf"
+  },
+  {
+    "id": "2403.01644v4",
+    "title": "OccFusion: Multi-Sensor Fusion Framework for 3D Semantic Occupancy Prediction",
+    "abs_url": "https://arxiv.org/abs/2403.01644v4",
+    "pdf_url": "https://arxiv.org/pdf/2403.01644v4",
+    "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "pdf_file": "2403.01644v4.pdf"
+  },
+  {
+    "id": "2403.01733v1",
+    "title": "3D Hand Reconstruction via Aggregating Intra and Inter Graphs Guided by Prior Knowledge for Hand-Object Interaction Scenario",
+    "abs_url": "https://arxiv.org/abs/2403.01733v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01733v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01733v1.pdf"
+  },
+  {
+    "id": "2403.01753v3",
+    "title": "Training-Free Pretrained Model Merging",
+    "abs_url": "https://arxiv.org/abs/2403.01753v3",
+    "pdf_url": "https://arxiv.org/pdf/2403.01753v3",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01753v3.pdf"
+  },
+  {
+    "id": "2403.01781v1",
+    "title": "Integrating Efficient Optimal Transport and Functional Maps For Unsupervised Shape Correspondence Learning",
+    "abs_url": "https://arxiv.org/abs/2403.01781v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01781v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01781v1.pdf"
+  },
+  {
+    "id": "2403.01795v2",
+    "title": "RankED: Addressing Imbalance and Uncertainty in Edge Detection Using Ranking-based Losses",
+    "abs_url": "https://arxiv.org/abs/2403.01795v2",
+    "pdf_url": "https://arxiv.org/pdf/2403.01795v2",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01795v2.pdf"
+  },
+  {
+    "id": "2403.01802v3",
+    "title": "TNF: Tri-branch Neural Fusion for Multimodal Medical Data Classification",
+    "abs_url": "https://arxiv.org/abs/2403.01802v3",
+    "pdf_url": "https://arxiv.org/pdf/2403.01802v3",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01802v3.pdf"
+  },
+  {
+    "id": "2403.01813v1",
+    "title": "A Simple Baseline for Efficient Hand Mesh Reconstruction",
+    "abs_url": "https://arxiv.org/abs/2403.01813v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01813v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01813v1.pdf"
+  },
+  {
+    "id": "2403.01859v1",
+    "title": "CSE: Surface Anomaly Detection with Contrastively Selected Embedding",
+    "abs_url": "https://arxiv.org/abs/2403.01859v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01859v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01859v1.pdf"
+  },
+  {
+    "id": "2403.01898v1",
+    "title": "Revisiting Learning-based Video Motion Magnification for Real-time Processing",
+    "abs_url": "https://arxiv.org/abs/2403.01898v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01898v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01898v1.pdf"
+  },
+  {
+    "id": "2403.01944v2",
+    "title": "Fourier-basis Functions to Bridge Augmentation Gap: Rethinking Frequency Augmentation in Image Classification",
+    "abs_url": "https://arxiv.org/abs/2403.01944v2",
+    "pdf_url": "https://arxiv.org/pdf/2403.01944v2",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01944v2.pdf"
+  },
+  {
+    "id": "2403.01966v1",
+    "title": "Enhancing Information Maximization with Distance-Aware Contrastive Learning for Source-Free Cross-Domain Few-Shot Learning",
+    "abs_url": "https://arxiv.org/abs/2403.01966v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.01966v1",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.01966v1.pdf"
+  },
+  {
+    "id": "2403.02041v2",
+    "title": "A Generative Approach for Wikipedia-Scale Visual Entity Recognition",
+    "abs_url": "https://arxiv.org/abs/2403.02041v2",
+    "pdf_url": "https://arxiv.org/pdf/2403.02041v2",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "pdf_file": "2403.02041v2.pdf"
+  }
+]
