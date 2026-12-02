@@ -62,7 +62,27 @@ def evaluate_retrieval(model, questions, gold_ids, corpus, k_values=K_VALUES, ba
     metrics["MRR"] = float(np.mean(1.0 / ranks))
     metrics["n_questions"] = len(questions)
     metrics["corpus_size"] = len(corpus)
+    metrics["ranks"] = ranks.tolist()  # per-question rank of the gold chunk (for paired comparisons)
     return metrics
+
+
+def paired_bootstrap(ranks_a, ranks_b, n_resamples=10000, seed=42):
+    """
+    95% bootstrap confidence intervals for (model B - model A) on the same questions.
+    Questions are resampled with replacement and both models are scored on the same resample.
+    """
+    a, b = np.asarray(ranks_a), np.asarray(ranks_b)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(a), size=(n_resamples, len(a)))
+    out = {}
+    for name, fn in [("MRR", lambda r: 1.0 / r)] + [(f"Recall@{k}", (lambda k: lambda r: (r <= k).astype(float))(k)) for k in K_VALUES]:
+        diff = fn(b) - fn(a)
+        boot = diff[idx].mean(axis=1)
+        lo, hi = np.percentile(boot, [2.5, 97.5])
+        out[name] = {"delta": float(diff.mean()), "ci95": [float(lo), float(hi)]}
+    out["questions_improved"] = int(np.sum(b < a))
+    out["questions_worse"] = int(np.sum(b > a))
+    return out
 
 
 def format_table(rows, k_values=K_VALUES):
@@ -100,11 +120,23 @@ def main():
     table = format_table(rows)
     print("\n" + table)
 
+    comparisons = {}
+    base_name, base = rows[0]
+    for name, m in rows[1:]:
+        comp = paired_bootstrap(base["ranks"], m["ranks"])
+        comparisons[f"{name} vs {base_name}"] = comp
+        print(f"\n{name} vs {base_name} (paired bootstrap, 95% CI):")
+        for metric in ["Recall@1", "Recall@5", "Recall@10", "MRR"]:
+            c = comp[metric]
+            print(f"  {metric:9} {c['delta']:+.3f}  [{c['ci95'][0]:+.3f}, {c['ci95'][1]:+.3f}]")
+        print(f"  gold chunk ranked higher on {comp['questions_improved']} questions, lower on {comp['questions_worse']}")
+
     os.makedirs(os.path.dirname(args.output), exist_ok=True)
     with open(args.output, "w") as f:
         json.dump({"test_file": os.path.relpath(args.test_file, os.path.dirname(DATA_DIR)),
                    "corpus_file": os.path.relpath(args.corpus_file, os.path.dirname(DATA_DIR)),
-                   "results": {n: m for n, m in rows}}, f, indent=2)
+                   "results": {n: m for n, m in rows},
+                   "comparisons": comparisons}, f, indent=2)
     print(f"\nSaved to {args.output}")
 
 

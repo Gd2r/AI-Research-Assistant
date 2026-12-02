@@ -51,3 +51,21 @@ def test_recall_and_mrr():
 def test_missing_gold_chunk_raises():
     with pytest.raises(ValueError):
         evaluate_retrieval(FakeModel(VECTORS), ["q1"], ["not-in-corpus"], CORPUS)
+
+
+def test_paired_bootstrap_detects_clear_improvement():
+    from src.evaluate import paired_bootstrap
+    worse = [5] * 50
+    better = [1] * 50
+    comp = paired_bootstrap(worse, better, n_resamples=500)
+    assert comp["MRR"]["delta"] == pytest.approx(1 - 1 / 5)
+    assert comp["MRR"]["ci95"][0] > 0
+    assert comp["questions_improved"] == 50 and comp["questions_worse"] == 0
+
+
+def test_paired_bootstrap_identical_models():
+    from src.evaluate import paired_bootstrap
+    ranks = [1, 2, 3, 4, 5] * 10
+    comp = paired_bootstrap(ranks, ranks, n_resamples=500)
+    assert comp["MRR"]["delta"] == 0
+    assert comp["MRR"]["ci95"] == [0.0, 0.0]
