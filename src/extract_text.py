@@ -1,38 +1,36 @@
-import pdfplumber
+import pymupdf  # PyMuPDF
 import os
 import glob
 
 def extract_text_from_paper(pdf_path):
+    """
+    Extracts the text of a PDF with PyMuPDF.
+
+    PyMuPDF reads text block by block, so two-column papers (CVPR/IEEE style)
+    come out in reading order instead of interleaving lines from both columns.
+    """
     print(f"Extracting text from: {pdf_path}")
     try:
-        with pdfplumber.open(pdf_path) as pdf:
-            text = ""
-            for page in pdf.pages:
-                page_text = page.extract_text()
-                if page_text:
-                    text += page_text
-        return text
+        with pymupdf.open(pdf_path) as doc:
+            pages = [page.get_text("text") for page in doc]
+        # Join with a newline so the last word of a page is not glued to the first word of the next.
+        return "\n".join(p for p in pages if p)
     except Exception as e:
         print(f"Error reading {pdf_path}: {e}")
         return ""
 
 def main():
-    # Define the data directory relative to this script
-    # Assuming script is in src/ and data is in ../data/
-    # base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    # data_dir = os.path.join(base_dir, 'data')
     from config import DATA_DIR
-    
+
     # Find all PDF files
     pdf_files = glob.glob(os.path.join(DATA_DIR, '*.pdf'))
-    
+
     if not pdf_files:
         print(f"No PDF files found in {DATA_DIR}")
         return
 
     print(f"Found {len(pdf_files)} PDF files.")
 
-    # Process each PDF (or just the first one for the demo)
     for pdf_file in pdf_files:
         text = extract_text_from_paper(pdf_file)
         if text:

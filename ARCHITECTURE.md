@@ -1,4 +1,4 @@
-# How the AI Research Assistant Works
+# How the AI Research Assistant – Semantic Search for Computer Vision Papers Works
 
 This document explains the inner workings of the project. It follows a **RAG (Retrieval-Augmented Generation)** pipeline approach (specifically the retrieval component).
 
@@ -16,13 +16,14 @@ Imagine you have a library of books (your PDFs). You want to find the answer to 
 
 ### 1. Extraction (`src/extract_text.py`)
 **"Reading the Books"**
-*   **Tool**: `pdfplumber`
-*   **Function**: Opens PDF files and extracts raw text.
+*   **Tool**: `PyMuPDF`
+*   **Function**: Opens PDF files and extracts raw text block by block, so two-column papers are read in the correct order.
 *   **Output**: A long string of text for each document.
 
 ### 2. Chunking (`src/chunk_text.py`)
 **"Creating Index Cards"**
-*   **Logic**: Splits the long text into smaller, manageable pieces (e.g., 500 words).
+*   **Logic**: Splits the long text into chunks of 150 words.
+*   **Why 150**: `all-MiniLM-L6-v2` truncates its input at 256 word-pieces (about 180 English words); anything beyond that would never be embedded.
 *   **Why**: It allows the AI to focus on specific details rather than getting lost in the entire document.
 
 ### 3. Embeddings (`src/embed_text.py`)

@@ -1,3 +1,20 @@
+"""
+Evaluate retrieval quality on the held-out test set.
+
+Each test question was generated from exactly one corpus chunk (its "gold"
+chunk). The whole chunk corpus -- every chunk of every paper, not just the
+answers -- is embedded and indexed, and for every question we look up the rank
+of the gold chunk.
+
+Metrics:
+    Recall@k  share of questions whose gold chunk is in the top k results
+    MRR       mean reciprocal rank of the gold chunk (over the full ranking)
+
+Usage:
+    python src/evaluate.py                       # base vs. fine-tuned model
+    python src/evaluate.py --models all-MiniLM-L6-v2 models/fine_tuned_model
+"""
+import argparse
 import json
 import os
 import sys
@@ -5,71 +22,91 @@ import sys
 # Fix OpenMP conflict on macOS
 os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
 
-import numpy as np
 import faiss
+import numpy as np
 from sentence_transformers import SentenceTransformer
 
-# Add src to path
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from src.config import MODEL_NAME, DATA_DIR
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+from config import MODEL_NAME, DATA_DIR, FINE_TUNED_MODEL_DIR, RESULTS_DIR
 
-def evaluate_model(model_path=None, qa_file='qa_pairs.json', k_values=[1, 3, 5]):
-    """
-    Evaluates the model (base or fine-tuned) on the QA dataset using Recall@k.
-    """
-    qa_path = os.path.join(DATA_DIR, qa_file)
-    if not os.path.exists(qa_path):
-        print(f"Dataset not found at {qa_path}")
-        return
+K_VALUES = (1, 5, 10)
 
-    # Load Data
-    with open(qa_path, 'r') as f:
-        data = json.load(f)
 
-    questions = [item['question'] for item in data]
-    answers = [item['answer'] for item in data]
+def load_json(path):
+    with open(path) as f:
+        return json.load(f)
 
-    # Load Model
-    if model_path and os.path.exists(model_path):
-        print(f"Loading fine-tuned model from {model_path}")
-        model = SentenceTransformer(model_path)
-    else:
-        print(f"Loading base model {MODEL_NAME}")
-        model = SentenceTransformer(MODEL_NAME)
 
-    # Create Index from Answers (Simulating retrieval from corpus)
-    print("Encoding answers...")
-    answer_embeddings = model.encode(answers)
-    index = faiss.IndexFlatL2(answer_embeddings.shape[1])
-    index.add(np.array(answer_embeddings).astype('float32'))
+def evaluate_retrieval(model, questions, gold_ids, corpus, k_values=K_VALUES, batch_size=64):
+    """Return Recall@k and MRR for `questions` retrieved against the full `corpus`."""
+    chunk_ids = [c["chunk_id"] for c in corpus]
+    position = {cid: i for i, cid in enumerate(chunk_ids)}
+    missing = [g for g in gold_ids if g not in position]
+    if missing:
+        raise ValueError(f"{len(missing)} gold chunks are not in the corpus, e.g. {missing[0]}")
 
-    print("Encoding questions...")
-    question_embeddings = model.encode(questions)
+    doc_emb = model.encode([c["text"] for c in corpus], batch_size=batch_size,
+                           normalize_embeddings=True, show_progress_bar=False)
+    q_emb = model.encode(questions, batch_size=batch_size,
+                         normalize_embeddings=True, show_progress_bar=False)
 
-    # Search
-    print("Evaluating...")
-    print(f"Query shape: {question_embeddings.shape}, Index size: {index.ntotal}")
-    D, I = index.search(np.array(question_embeddings).astype('float32'), k=max(k_values))
+    # Cosine similarity via inner product on normalized vectors; rank the whole corpus.
+    index = faiss.IndexFlatIP(doc_emb.shape[1])
+    index.add(np.asarray(doc_emb, dtype="float32"))
+    _, ranked = index.search(np.asarray(q_emb, dtype="float32"), len(corpus))
 
-    # Compute Metrics
-    results = {}
-    for k in k_values:
-        correct = 0
-        for i, indices in enumerate(I):
-            # The correct answer index for question i is i (since we indexed answers in order)
-            if i in indices[:k]:
-                correct += 1
-        recall = correct / len(questions)
-        results[f"Recall@{k}"] = recall
-        print(f"Recall@{k}: {recall:.4f}")
+    gold_pos = np.array([position[g] for g in gold_ids])
+    ranks = np.argmax(ranked == gold_pos[:, None], axis=1) + 1  # 1-based rank of the gold chunk
 
-    return results
+    metrics = {f"Recall@{k}": float(np.mean(ranks <= k)) for k in k_values}
+    metrics["MRR"] = float(np.mean(1.0 / ranks))
+    metrics["n_questions"] = len(questions)
+    metrics["corpus_size"] = len(corpus)
+    return metrics
+
+
+def format_table(rows, k_values=K_VALUES):
+    header = "| Model | " + " | ".join(f"Recall@{k}" for k in k_values) + " | MRR |"
+    sep = "|---" * (len(k_values) + 2) + "|"
+    lines = [header, sep]
+    for name, m in rows:
+        vals = " | ".join(f"{m[f'Recall@{k}']:.3f}" for k in k_values)
+        lines.append(f"| {name} | {vals} | {m['MRR']:.3f} |")
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--models", nargs="+", default=None,
+                        help="model names or local paths (default: base model + fine-tuned model if present)")
+    parser.add_argument("--test-file", default=os.path.join(DATA_DIR, "qa_test.json"))
+    parser.add_argument("--corpus-file", default=os.path.join(DATA_DIR, "corpus.json"))
+    parser.add_argument("--output", default=os.path.join(RESULTS_DIR, "results.json"))
+    args = parser.parse_args()
+
+    models = args.models or [MODEL_NAME] + ([FINE_TUNED_MODEL_DIR] if os.path.isdir(FINE_TUNED_MODEL_DIR) else [])
+    test = load_json(args.test_file)
+    corpus = load_json(args.corpus_file)
+    questions = [p["question"] for p in test]
+    gold_ids = [p["chunk_id"] for p in test]
+    print(f"Test questions: {len(test)} | retrieval pool: {len(corpus)} chunks")
+
+    rows = []
+    for name in models:
+        print(f"Evaluating {name} ...")
+        metrics = evaluate_retrieval(SentenceTransformer(name), questions, gold_ids, corpus)
+        rows.append((os.path.basename(os.path.normpath(name)), metrics))
+
+    table = format_table(rows)
+    print("\n" + table)
+
+    os.makedirs(os.path.dirname(args.output), exist_ok=True)
+    with open(args.output, "w") as f:
+        json.dump({"test_file": os.path.relpath(args.test_file, os.path.dirname(DATA_DIR)),
+                   "corpus_file": os.path.relpath(args.corpus_file, os.path.dirname(DATA_DIR)),
+                   "results": {n: m for n, m in rows}}, f, indent=2)
+    print(f"\nSaved to {args.output}")
+
 
 if __name__ == "__main__":
-    print("--- Base Model Evaluation ---")
-    evaluate_model()
-    
-    fine_tuned_path = os.path.join(os.path.dirname(DATA_DIR), 'models/fine_tuned_model')
-    if os.path.exists(fine_tuned_path):
-        print("\n--- Fine-tuned Model Evaluation ---")
-        evaluate_model(model_path=fine_tuned_path)
+    main()

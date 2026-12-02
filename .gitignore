@@ -17,3 +17,6 @@ faiss_index.bin
 
 # OS
 .DS_Store
+
+# Model weights (publish to the Hugging Face Hub instead, see scripts/upload_to_hub.py)
+models/

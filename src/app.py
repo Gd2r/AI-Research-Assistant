@@ -59,8 +59,8 @@ def initialize_system():
     return model, index, all_chunks
 
 def main():
-    st.title("Computer Vision Research Assistant")
-    st.write("Ask questions about your CV research papers.")
+    st.title("AI Research Assistant – Semantic Search for Computer Vision Papers")
+    st.write("Ask a question and get the most relevant passages from your computer vision papers.")
 
     # File Upload Section
     with st.sidebar:

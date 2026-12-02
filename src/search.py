@@ -61,7 +61,7 @@ def main():
     
     # 4. Perform Search
     print("\n--- Performing Search ---")
-    query = "What are the benefits of resistance training?"
+    query = "How is the segmentation mask decoded?"
     distances, indices = search_query(query, model, index)
     
     print(f"\nTop {len(indices[0])} results:")
