@@ -1,0 +1,47 @@
+{
+  "base_model": "all-MiniLM-L6-v2",
+  "validation_pairs": 48,
+  "results": {
+    "base (0 epochs)": {
+      "Recall@1": 0.5,
+      "Recall@5": 0.7708333333333334,
+      "Recall@10": 0.8541666666666666,
+      "MRR": 0.6213506058118128,
+      "n_questions": 48,
+      "corpus_size": 1468
+    },
+    "1 epochs": {
+      "Recall@1": 0.5416666666666666,
+      "Recall@5": 0.8333333333333334,
+      "Recall@10": 0.875,
+      "MRR": 0.647584222306769,
+      "n_questions": 48,
+      "corpus_size": 1468
+    },
+    "2 epochs": {
+      "Recall@1": 0.5208333333333334,
+      "Recall@5": 0.8333333333333334,
+      "Recall@10": 0.8958333333333334,
+      "MRR": 0.6508011328907681,
+      "n_questions": 48,
+      "corpus_size": 1468
+    },
+    "4 epochs": {
+      "Recall@1": 0.5625,
+      "Recall@5": 0.8541666666666666,
+      "Recall@10": 0.9375,
+      "MRR": 0.6868578951912285,
+      "n_questions": 48,
+      "corpus_size": 1468
+    },
+    "8 epochs": {
+      "Recall@1": 0.5625,
+      "Recall@5": 0.875,
+      "Recall@10": 0.9375,
+      "MRR": 0.6907118055555556,
+      "n_questions": 48,
+      "corpus_size": 1468
+    }
+  },
+  "best": "8 epochs"
+}
