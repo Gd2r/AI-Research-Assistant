@@ -63,14 +63,14 @@ def build_corpus(papers):
     return corpus
 
 
-def generate_questions(chunks, seed, batch_size=8, n_candidates=5):
+def generate_questions(chunks, seed, qgen_model=QGEN_MODEL, min_words=4, batch_size=8, n_candidates=5):
     """Generate one question per chunk with doc2query; returns a list (None when no valid candidate)."""
     import torch
     from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
     torch.manual_seed(seed)
-    tokenizer = AutoTokenizer.from_pretrained(QGEN_MODEL)
-    model = AutoModelForSeq2SeqLM.from_pretrained(QGEN_MODEL).eval()
+    tokenizer = AutoTokenizer.from_pretrained(qgen_model)
+    model = AutoModelForSeq2SeqLM.from_pretrained(qgen_model).eval()
 
     seen, questions = set(), []
     for start in range(0, len(chunks), batch_size):
@@ -84,7 +84,7 @@ def generate_questions(chunks, seed, batch_size=8, n_candidates=5):
             chosen = None
             for q in decoded[j * n_candidates:(j + 1) * n_candidates]:
                 q = " ".join(q.split())
-                if len(q.split()) >= 4 and q.lower() not in seen:
+                if len(q.split()) >= min_words and q.lower() not in seen:
                     chosen = q
                     break
             if chosen:
@@ -94,11 +94,22 @@ def generate_questions(chunks, seed, batch_size=8, n_candidates=5):
     return questions
 
 
-def save_json(obj, name):
-    path = os.path.join(DATA_DIR, name)
+def save_json(obj, name, data_dir=DATA_DIR):
+    os.makedirs(data_dir, exist_ok=True)
+    path = os.path.join(data_dir, name)
     with open(path, "w") as f:
         json.dump(obj, f, indent=2, ensure_ascii=False)
     print(f"Wrote {path}")
+
+
+def split_and_save(pairs, rng, test_fraction, data_dir=DATA_DIR):
+    """Shuffle with the seeded rng and write qa_train.json / qa_test.json."""
+    pairs = pairs[:]
+    rng.shuffle(pairs)
+    n_test = round(len(pairs) * test_fraction)
+    save_json(pairs[n_test:], "qa_train.json", data_dir)
+    save_json(pairs[:n_test], "qa_test.json", data_dir)
+    print(f"{len(pairs)} QA pairs -> {len(pairs) - n_test} train / {n_test} test")
 
 
 def main():
@@ -134,11 +145,7 @@ def main():
     ]
     save_json(pairs, "qa_pairs.json")
 
-    rng.shuffle(pairs)
-    n_test = round(len(pairs) * args.test_fraction)
-    save_json(pairs[n_test:], "qa_train.json")
-    save_json(pairs[:n_test], "qa_test.json")
-    print(f"{len(pairs)} QA pairs -> {len(pairs) - n_test} train / {n_test} test (seed {args.seed})")
+    split_and_save(pairs, rng, args.test_fraction)
 
 
 if __name__ == "__main__":

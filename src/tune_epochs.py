@@ -28,10 +28,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--epochs", type=int, nargs="+", default=[1, 2, 4, 8])
     parser.add_argument("--val-fraction", type=float, default=0.1)
+    parser.add_argument("--data-dir", default=DATA_DIR, help="folder with qa_train.json and corpus.json")
+    parser.add_argument("--base-model", default=MODEL_NAME)
+    parser.add_argument("--output", default=os.path.join(RESULTS_DIR, "epoch_selection.json"))
     args = parser.parse_args()
 
-    train = load_json(os.path.join(DATA_DIR, "qa_train.json"))
-    corpus = load_json(os.path.join(DATA_DIR, "corpus.json"))
+    train = load_json(os.path.join(args.data_dir, "qa_train.json"))
+    corpus = load_json(os.path.join(args.data_dir, "corpus.json"))
     rng = random.Random(SEED)
     train = train[:]
     rng.shuffle(train)
@@ -40,11 +43,11 @@ def main():
     questions, gold = [p["question"] for p in val], [p["chunk_id"] for p in val]
     print(f"sub-train {len(sub_train)} pairs, validation {len(val)} pairs, corpus {len(corpus)} chunks")
 
-    rows = [("base (0 epochs)", evaluate_retrieval(SentenceTransformer(MODEL_NAME), questions, gold, corpus))]
+    rows = [("base (0 epochs)", evaluate_retrieval(SentenceTransformer(args.base_model), questions, gold, corpus))]
     tmp = tempfile.mkdtemp()
     try:
         for n in args.epochs:
-            model = finetune_model(sub_train, output_path=os.path.join(tmp, f"ep{n}"), epochs=n)
+            model = finetune_model(sub_train, output_path=os.path.join(tmp, f"ep{n}"), base_model=args.base_model, epochs=n)
             rows.append((f"{n} epochs", evaluate_retrieval(model, questions, gold, corpus)))
             print(format_table(rows))
     finally:
@@ -52,9 +55,10 @@ def main():
 
     best = max(rows[1:], key=lambda r: r[1]["MRR"])
     print(f"\nBest on validation (by MRR): {best[0]}")
-    os.makedirs(RESULTS_DIR, exist_ok=True)
-    with open(os.path.join(RESULTS_DIR, "epoch_selection.json"), "w") as f:
-        json.dump({"validation_pairs": len(val), "results": {n: m for n, m in rows},
+    os.makedirs(os.path.dirname(args.output), exist_ok=True)
+    with open(args.output, "w") as f:
+        json.dump({"base_model": args.base_model, "validation_pairs": len(val),
+                   "results": {n: m for n, m in rows},
                    "best": best[0]}, f, indent=2)
 
 
