@@ -21,7 +21,7 @@ def search_query(query, model, index, k=3):
     """
     print(f"Searching for: '{query}'")
     # Encode the query
-    query_embedding = model.encode([query])
+    query_embedding = model.encode([query], normalize_embeddings=True)
     
     # Search the index
     # D: Distances (lower is better for L2)

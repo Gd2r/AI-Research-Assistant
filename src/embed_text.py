@@ -24,7 +24,7 @@ def embed_chunks(chunks, model_name=MODEL_NAME):
     print(f"Loading model: {model_name}...")
     model = SentenceTransformer(model_name)
     print("Generating embeddings...")
-    embeddings = model.encode(chunks)
+    embeddings = model.encode(chunks, normalize_embeddings=True)
     return embeddings
 
 def main():
