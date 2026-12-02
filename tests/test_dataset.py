@@ -56,3 +56,11 @@ def test_is_prose_rejects_tables():
     assert is_prose(prose, min_words=100)
     assert not is_prose(table, min_words=100)
     assert not is_prose("too short", min_words=100)
+
+
+def test_reference_lists_are_not_prose():
+    refs = " ".join(
+        f"[{i}] A. Author, B. Author, et al. A paper title. In Proceedings of CVPR, pages 1-9, 20{10 + i % 10}."
+        for i in range(12)
+    )
+    assert not is_prose(refs, min_words=50)

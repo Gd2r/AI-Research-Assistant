@@ -30,10 +30,10 @@ Raw numbers: [`results/`](results/). The number of epochs was chosen on a valida
 
 1. **Papers:** [`src/download_papers.py`](src/download_papers.py) takes cs.CV papers submitted to arXiv in March 2024 and keeps only those under CC BY / CC BY-SA / CC0, so their text can be redistributed. The list is in [`data/papers.json`](data/papers.json).
 2. **Corpus:** text is extracted with PyMuPDF, the reference list is dropped, and the rest is split into 150-word chunks: [`data/corpus.json`](data/corpus.json).
-3. **Questions:** for a seeded sample of prose chunks (no tables or equation dumps; at most 25 per paper), one question is generated with the [doc2query](https://huggingface.co/doc2query/all-t5-base-v1) T5 model. **The answer is the original, unmodified chunk from the paper.**
+3. **Questions:** for a seeded sample of prose chunks, one search query is generated with the [doc2query](https://huggingface.co/doc2query/all-t5-base-v1) T5 model. Tables, reference lists and each paper's title/author block are excluded, and no paper contributes more than 25 chunks. **The answer is the original, unmodified chunk from the paper.** Every chunk, including the excluded ones, stays in the retrieval pool as a distractor.
 4. **Split:** seeded 80/20 into [`data/qa_train.json`](data/qa_train.json) and [`data/qa_test.json`](data/qa_test.json). Fine-tuning only ever sees the train file.
 
-**Limitations.** The questions are machine-generated, so some are generic, or are answered just as well by a neighbouring chunk. Every question has exactly one "correct" chunk, so the scores are a strict lower bound on real usefulness. Both models are scored on the same questions, so the comparison between them is fair.
+**Limitations.** The queries are machine-generated and read like search queries (e.g. "{{EXAMPLE_QUERY}}") rather than full questions. Some are generic, or are answered just as well by a neighbouring chunk. Every question has exactly one "correct" chunk, so the scores are a strict lower bound on real usefulness. Both models are scored on the same questions, so the comparison between them is fair.
 
 ## Architecture
 

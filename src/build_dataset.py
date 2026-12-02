@@ -34,23 +34,34 @@ REFERENCES_RE = re.compile(r"\n\s*(?:\d+\.?\s*)?(?:References|REFERENCES|Bibliog
 
 def clean_paper_text(text):
     """Remove the reference list and undo line-break hyphenation."""
-    # Cut at the first "References" heading that appears after 40% of the paper
-    # (avoids matching a "References" word in the table of contents).
+    # Cut at the first "References" heading that appears after 20% of the paper
+    # (avoids matching a "References" word near the start; papers with long
+    # appendices can have their reference list well before the middle).
     for match in REFERENCES_RE.finditer(text):
-        if match.start() > 0.4 * len(text):
+        if match.start() > 0.2 * len(text):
             text = text[:match.start()]
             break
     text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)
     return " ".join(text.split())
 
 
+def looks_like_references(chunk):
+    """Heuristic for bibliography-style text (years, 'et al.', [n] citations, venues)."""
+    years = len(re.findall(r"\b(?:19|20)\d{2}\b", chunk))
+    et_al = len(re.findall(r"\bet al\b", chunk))
+    brackets = len(re.findall(r"\[\d+\]", chunk))
+    venues = len(re.findall(r"\b(?:Proceedings|Conference|arXiv|IEEE|CVPR|ICCV|ECCV|NeurIPS)\b", chunk))
+    return years >= 6 or et_al >= 4 or brackets >= 8 or venues >= 4
+
+
 def is_prose(chunk, min_words):
-    """True for chunks that read like running text rather than tables, equations or author lists."""
+    """True for chunks that read like running text rather than tables, equations or reference lists."""
     words = chunk.split()
     if len(words) < min_words:
         return False
     alpha = sum(1 for w in words if re.fullmatch(r"[A-Za-z][A-Za-z\-']*[.,;:]?", w))
-    return alpha / len(words) >= 0.75
+    numeric = sum(1 for w in words if re.fullmatch(r"[\d.,%×±()\-–]+", w))
+    return alpha / len(words) >= 0.75 and numeric / len(words) <= 0.08 and not looks_like_references(chunk)
 
 
 def build_corpus(papers):
@@ -128,7 +139,9 @@ def main():
     save_json(corpus, "corpus.json")
 
     rng = random.Random(args.seed)
-    candidates = [c for c in corpus if is_prose(c["text"], args.min_words)]
+    # Chunk 0 of every paper is the title/author block: a question about it is a trivial title match.
+    candidates = [c for c in corpus
+                  if not c["chunk_id"].endswith("#0") and is_prose(c["text"], args.min_words)]
     print(f"{len(corpus)} chunks in corpus, {len(candidates)} prose chunks eligible for questions")
     per_paper = {}
     for c in candidates:
