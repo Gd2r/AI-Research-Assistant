@@ -25,3 +25,9 @@ def test_chunk_text_empty():
     text = ""
     chunks = chunk_text(text, chunk_size=50)
     assert len(chunks) == 0
+
+def test_chunk_text_default_size_matches_config():
+    from src.config import CHUNK_SIZE
+    chunks = chunk_text("word " * (CHUNK_SIZE * 2))
+    assert len(chunks) == 2
+    assert len(chunks[0].split()) == CHUNK_SIZE

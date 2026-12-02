@@ -14,7 +14,10 @@ from chunk_text import chunk_text
 from embed_text import embed_chunks
 from store_embeddings import store_embeddings
 from search import search_query
-from config import DATA_DIR, MODEL_NAME
+from config import DATA_DIR, MODEL_NAME, FINE_TUNED_MODEL_DIR
+
+# Use the fine-tuned model when it has been trained locally (python src/finetune.py).
+ACTIVE_MODEL = FINE_TUNED_MODEL_DIR if os.path.isdir(FINE_TUNED_MODEL_DIR) else MODEL_NAME
 
 @st.cache_resource
 def initialize_system():
@@ -46,7 +49,7 @@ def initialize_system():
 
     with st.spinner('Loading Model and Creating Index...'):
         # Use the modular functions
-        embeddings = embed_chunks(all_chunks)
+        embeddings = embed_chunks(all_chunks, model_name=ACTIVE_MODEL)
         index = store_embeddings(embeddings)
         
         # We need the model for the search query encoding later
@@ -54,7 +57,7 @@ def initialize_system():
         # However, search_query expects 'model' to be passed. 
         # Let's instantiate the model here to pass it back, or refactor search_query.
         # For now, let's just load it here to keep the signature consistent.
-        model = SentenceTransformer(MODEL_NAME)
+        model = SentenceTransformer(ACTIVE_MODEL)
         
     return model, index, all_chunks
 

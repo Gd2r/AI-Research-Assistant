@@ -9,10 +9,13 @@ except ImportError:
     sys.path.append(os.path.dirname(os.path.abspath(__file__)))
     from extract_text import extract_text_from_paper
 
-def chunk_text(text, chunk_size=500):
+def chunk_text(text, chunk_size=None):
     """
-    Splits text into chunks of approximately `chunk_size` words.
+    Splits text into chunks of `chunk_size` words (default: CHUNK_SIZE from config).
     """
+    if chunk_size is None:
+        from config import CHUNK_SIZE
+        chunk_size = CHUNK_SIZE
     words = text.split()
     chunks = []
     for i in range(0, len(words), chunk_size):
